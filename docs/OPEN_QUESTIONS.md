@@ -1,0 +1,27 @@
+# Open questions and bottlenecks
+
+This list is meant to be read before each milestone. Items are removed only when answered with a source.
+
+## Legal
+
+- Is the Zama KMS a 'third party' within Art. 973d para. 2 no. 4 CO? The purposive reading says no, but no court has decided. The issuer bears the risk under Art. 973i CO.
+- Which wording of the registration agreement best documents the KMS dependency and the fallback procedure? The CMTA model clauses are the starting point.
+- Once the company becomes subject to disclosure of significant shareholdings, how do confidential balances coexist with notification duties?
+- The paper refers to the list of beneficial owners of Art. 697l CO. That article was repealed with effect from 1 October 2026 by the Federal Act on the Transparency of Legal Entities of 26 September 2025. The reconciliation design and the paper must be updated to the new transparency register.
+
+## Technical
+
+- The audited version is v0.3.0. The latest tag is v1.0.0, whose audit status is not confirmed. Which one do we pin?
+- Snapshots of encrypted balances (needed for general meetings and dividends) are not in the audited scope.
+- The KMS relies on an honest majority of MPC nodes. What is the plan if it becomes unavailable for a long period?
+- Transaction graphs stay public even when amounts are hidden.
+
+## Common to all six projects
+
+- **Audit before any real use.** Own code is small on purpose so that a Swiss audit stays affordable, but it has not been audited.
+- **Legislation moves.** The legal texts in `LEGAL_BASIS.md` are dated. Re-check them on Fedlex and EUR-Lex before relying on them.
+- **No personal data in this repository, ever,** including in tests, issues and pull requests.
+- **Terms under Swiss law.** A choice of law and forum binds a person only if it was agreed. Publishing terms next to an open-source licence may not bind every user, in particular consumers and users domiciled in the EU or EFTA, where international conventions can apply. To be confirmed in the legal opinion of Phase 2.
+- **Authorities.** No contact yet. Usual routes: an advance tax ruling requested in writing from the ESTV; the FDPIC for data protection questions; for Lex Koller, the authority designated by the canton where the property lies; FINMA's FinTech desk for licensing questions. Ideally through the law firm that writes the Phase 2 opinion.
+- **Mainnet and licensing.** Running a pilot with third-party participants or assets can make the operator a financial intermediary under the AMLA or require a FINMA licence. The pilot stays on own test assets until this is clarified.
+- **Attribution.** Apache-2.0 allows commercial reuse. It protects authorship through the NOTICE file, the ban on using the author's name for endorsement, and Swiss moral rights (Art. 9 URG). A clause forbidding sale outright would make the project no longer open source.
