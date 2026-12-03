@@ -85,6 +85,14 @@ The terminal asks once for each keystore password (issuer, then holders; Enter r
 
 Copy `.env.example` to `.env` if you need local settings. `.env` is ignored by git and must never contain a private key or any other secret value. See [SECURITY.md](SECURITY.md).
 
+## Sepolia deployment
+
+| Contract | Address |
+|---|---|
+| CMTATConfidentialWhitelist (CMTAT-Confidential v0.3.0) | [0x8576b8659F0C7867DF012Bca40a78C0eE3242736](https://sepolia.etherscan.io/address/0x8576b8659F0C7867DF012Bca40a78C0eE3242736) |
+
+Deployed on 3 December 2026, allowlist switched on. Details in [deployments/sepolia.json](deployments/sepolia.json). Test network only; no personal data is written to this contract.
+
 ## Known limitations
 
 - **Zama's patent licence.** Zama's libraries are BSD-3-Clause-Clear, which grants no patent rights. Zama allows free use for development, research, prototyping and experimentation; commercial use needs Zama's commercial patent licence. This pilot is research on a test network.
