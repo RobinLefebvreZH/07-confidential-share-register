@@ -9,6 +9,22 @@ import { promisify } from 'node:util';
 const exec = promisify(execFile);
 const ADDRESS = /^0x[0-9a-fA-F]{40}$/;
 
+// The most useful line of cast's error output: Foundry may print warnings (for example about
+// .env) after the actual error, so lines starting with "Warning" are skipped. The RPC URL, which
+// contains an API key, is removed.
+export function castError(stderr, rpcUrl) {
+  const lines = String(stderr || '').split('\n').map((l) => l.trim()).filter(Boolean);
+  const pick = lines.find((l) => /^error/i.test(l)) ?? lines.filter((l) => !/^warning/i.test(l)).pop() ?? 'cast failed';
+  return rpcUrl ? pick.split(rpcUrl).join('[rpc]') : pick;
+}
+
+// Minimum priority fee (tip) in wei on every transaction, so that none sits unmined when the base
+// fee rises. The node still estimates the rest of the fee. Override with TX_PRIORITY_FEE_WEI.
+export function priorityFee(env = process.env) {
+  const v = env.TX_PRIORITY_FEE_WEI;
+  return /^[0-9]+$/.test(v ?? '') ? v : '10000';
+}
+
 export class Cast {
   #rpcUrl; #passwordFiles; #cast;
 
@@ -24,8 +40,7 @@ export class Cast {
     try {
       return (await exec(this.#cast, args, { timeout, maxBuffer: 4 * 1024 * 1024 })).stdout;
     } catch (err) {
-      const last = String(err.stderr || '').trim().split('\n').pop() || 'cast failed';
-      throw new Error(last.split(this.#rpcUrl).join('[rpc]'));
+      throw new Error(castError(err.stderr, this.#rpcUrl));
     }
   }
 
@@ -56,7 +71,7 @@ export class Cast {
   // Sends one transaction and waits for its receipt. Returns the transaction hash.
   async send(account, to, signature, args = []) {
     if (!ADDRESS.test(to)) throw new Error('Invalid contract address');
-    const out = await this.#run(['send', to, signature, ...args.map(String), '--rpc-url', this.#rpcUrl, ...this.#keystore(account), '--json'], 180_000);
+    const out = await this.#run(['send', to, signature, ...args.map(String), '--rpc-url', this.#rpcUrl, ...this.#keystore(account), '--priority-gas-price', priorityFee(), '--json'], 180_000);
     const receipt = JSON.parse(out);
     if (receipt.status !== '0x1') throw new Error(`Transaction failed: ${receipt.transactionHash}`);
     return receipt.transactionHash;
