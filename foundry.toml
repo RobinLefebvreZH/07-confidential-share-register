@@ -1,0 +1,16 @@
+# Compiles the vendored, audited CMTAT-Confidential v0.3.0 with the settings of its own
+# foundry.toml and hardhat.config.ts (solc 0.8.34, optimizer 200 runs, EVM prague).
+[profile.default]
+src = "script"
+script = "script"
+test = "test"
+out = "out"
+libs = ["lib", "contracts/vendor/cmtat-confidential-v0.3.0/lib", "contracts/vendor/cmtat-confidential-v0.3.0/node_modules"]
+solc = "0.8.34"
+evm_version = "prague"
+optimizer = true
+optimizer_runs = 200
+auto_detect_remappings = false
+
+[rpc_endpoints]
+sepolia = "${SEPOLIA_RPC_URL}"

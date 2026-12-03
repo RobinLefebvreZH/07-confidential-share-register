@@ -12,6 +12,10 @@ Only primary or highly reputable sources are used: official legal portals, regul
 | Zama Protocol documentation | Key management service and decryption model | [https://docs.zama.org/protocol](https://docs.zama.org/protocol) |
 | RFC 8032 | Ed25519 signatures used for statements | [https://www.rfc-editor.org/rfc/rfc8032](https://www.rfc-editor.org/rfc/rfc8032) |
 | Node.js crypto module | AES-256-GCM, SHA-256, Ed25519 and secure randomness, backed by OpenSSL; no third-party crypto code | [https://nodejs.org/api/crypto.html](https://nodejs.org/api/crypto.html) |
+| @zama-fhe/relayer-sdk 0.4.5 (Zama) | Encryption of amounts and user decryption through the Zama relayer on Sepolia. BSD-3-Clause-Clear, no patent grant; free for research and prototyping, commercial use needs Zama's patent licence | [https://github.com/zama-ai/relayer-sdk](https://github.com/zama-ai/relayer-sdk) |
+| Zama, licensing of its open-source software | Free use for development, research, prototyping and experimentation; commercial licence for commercial use | [https://www.zama.ai/post/open-source](https://www.zama.ai/post/open-source) |
+| Zama Protocol, Sepolia addresses | Official list of Zama contracts on Sepolia | [https://docs.zama.org/protocol/protocol-apps/addresses/testnet/sepolia](https://docs.zama.org/protocol/protocol-apps/addresses/testnet/sepolia) |
+| forge-std v1.17.0 and Foundry | Deployment script. MIT or Apache-2.0 | [https://github.com/foundry-rs/forge-std](https://github.com/foundry-rs/forge-std) |
 | Fedlex | Official publication platform of Swiss federal law; source of every Swiss legal text | [https://www.fedlex.admin.ch/](https://www.fedlex.admin.ch/) |
 | EUR-Lex | Official portal of EU law; source of every EU legal text | [https://eur-lex.europa.eu/](https://eur-lex.europa.eu/) |
 | Apache License 2.0 | Licence of this repository | [https://www.apache.org/licenses/LICENSE-2.0](https://www.apache.org/licenses/LICENSE-2.0) |

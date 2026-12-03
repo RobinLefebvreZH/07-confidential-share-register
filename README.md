@@ -16,38 +16,83 @@ A working proof of concept on Ethereum Sepolia, then a limited mainnet proof of 
 
 ## What is in this repository
 
-- `registrar/src/statement.js`: signed position statements for holders (Ed25519), a fallback that lets each holder keep a verifiable record of its entries if decryption through the key management service is unavailable.
-- `registrar/test/`: tests with synthetic data.
-- `contracts/`: the two CMTAT-Confidential variants side by side (`v0.3.0` audited, default; `v1.0.0` for comparison on Sepolia), with one shared parameter file. No custom token contract is written.
+- `contracts/vendor/`: the audited CMTAT-Confidential v0.3.0 (default) and v1.0.0 (kept for a later comparison), unmodified. No custom token contract is written.
+- `script/Deploy.s.sol`: deploys the v0.3.0 allowlist variant on Sepolia with the audited compiler settings and switches the allowlist on.
+- `app/`: the local interface (`npm run ui`): register holders, issue and transfer encrypted amounts, let each holder read its own entry, let the issuer read the register and sign position statements.
+- `registrar/src/statement.js`: signed position statements for holders (Ed25519), the fallback if decryption through the Zama key management service is unavailable.
+- `test/js/` and `registrar/test/`: tests with a simulated token and a simulated Zama client, synthetic data only.
 
 ## What is deliberately not here (yet)
 
-- Any change to CMTAT-Confidential itself. The audited code is used as is.
+- Any change to CMTAT-Confidential itself. The audited code is used as is: compiled with its own settings, our build matches the vendor's own build byte for byte, apart from the metadata hash.
+- The v1.0.0 comparison on Sepolia. v1.0.0 stays vendored; its audit status is not confirmed.
 - Reconciliation with the share register of Art. 686 CO and with the new transparency register for beneficial owners (next milestone).
 - On-chain voting. Encrypted tallying is possible but unaudited in a securities context.
 
 ## Layout
 
 ```
-registrar/src/        signed position statements (own code, Apache-2.0)
-registrar/test/       tests with synthetic data
-contracts/            deployment notes for the audited CMTAT-Confidential
+contracts/vendor/     audited CMTAT-Confidential v0.3.0 and v1.0.0 (git submodules, unmodified)
+script/Deploy.s.sol   Sepolia deployment of the v0.3.0 allowlist variant
+app/                  local interface: Zama encryption and decryption, calls through Foundry's cast
+registrar/            signed position statements (own code, Apache-2.0)
+test/js/              Node.js tests with a simulated token and Zama client
+deployments/          deployed addresses (public data only)
 docs/                 architecture, legal basis, sources, open questions
 ```
 
 ## Quick start
 
-Requires Node.js 22 or later. No dependency to install.
+Requires Node.js 22 or later and [Foundry](https://getfoundry.sh) 1.10.1 or later.
 
 ```bash
 git clone https://github.com/RobinLefebvreZH/07-confidential-share-register.git
 cd 07-confidential-share-register
+npm run setup:contracts
+forge build
+npm install
 npm test
 ```
+
+`npm run setup:contracts` fetches the vendored code's own pinned dependencies (its submodules and npm packages), so the audited contracts compile exactly as they were audited.
+
+### Sepolia deployment
+
+From an account that holds Sepolia ETH, its key in Foundry's encrypted keystore, never in `.env`:
+
+```bash
+forge script script/Deploy.s.sol --rpc-url sepolia --account <name> --broadcast --slow --skip-simulation --with-gas-price 100000 --priority-gas-price 10000
+```
+
+The account becomes the token's admin, that is the issuer. Record the printed address in `deployments/sepolia.json`.
+
+### Local interface
+
+```bash
+npm run ui
+```
+
+The terminal asks once for each keystore password (issuer, then holders; Enter reuses the previous one), checks that the issuer keystore is the token's admin, connects to the Zama relayer on Sepolia, then prints `http://127.0.0.1:8789`. From that page:
+
+1. **register** a holder: the issuer allowlists it and becomes the observer of its balance;
+2. **issue** shares: the amount is encrypted on this computer, then minted;
+3. **my balance**: the holder's keystore signs a decryption request and the Zama key management service returns the value to this page only;
+4. **read the register**: the issuer decrypts every registered holder's balance, as their observer;
+5. **transfer**: an encrypted amount from one holder to another;
+6. **sign statement**: the issuer signs a holder's position (Ed25519), the fallback if the key management service is down.
 
 ## Configuration
 
 Copy `.env.example` to `.env` if you need local settings. `.env` is ignored by git and must never contain a private key or any other secret value. See [SECURITY.md](SECURITY.md).
+
+## Known limitations
+
+- **Zama's patent licence.** Zama's libraries are BSD-3-Clause-Clear, which grants no patent rights. Zama allows free use for development, research, prototyping and experimentation; commercial use needs Zama's commercial patent licence. This pilot is research on a test network.
+- **Dependence on the Zama key management service.** Every decryption goes through it. If it is unavailable, holders cannot read their entries on-chain; the signed position statements are the fallback.
+- **The transaction graph stays public.** Amounts are hidden, but who transfers to whom, and when, is visible.
+- **A transfer above the balance moves zero instead of failing.** This hides the balance, but a holder must check balances after each transfer.
+- **Decryption grants cannot be withdrawn.** An observer who is removed keeps access to the values it could already read (finding of the OpenZeppelin audit).
+- **The local interface keeps keystore passwords in owner-only temporary files while it runs**, deleted when it stops, and the registrar's Ed25519 key in `~/.local/share/confidential-share-register` (owner-only, excluded from Time Machine on macOS).
 
 ## Legal basis
 

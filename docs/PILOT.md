@@ -9,10 +9,10 @@ The goal is a working proof of concept that shows the direction has real potenti
 
 ## Phase 1: Sepolia pilot (testnet, synthetic data only)
 
-- Deploy CMTAT-Confidential `v0.3.0` and `v1.0.0` on Sepolia from the vendored submodules, with identical parameters.
-- Registrar CLI: allowlist a holder, assign the observer role, issue and verify signed position statements, anchor their digests.
-- Holder page (Helvetica, one screen): decrypt one's own balance through the Zama relayer and check it against the latest signed statement.
-- Compare both variants on the same scenario and record any difference in behaviour or gas cost.
+- Deploy CMTAT-Confidential `v0.3.0`, allowlist variant, on Sepolia from the vendored submodule, compiled as audited (**script done**; deployment to do).
+- Registrar: allowlist a holder, assign the observer role, issue shares, read the register, sign position statements (**done**, in the local interface). Anchoring statement digests on-chain: to do.
+- Holder page (Helvetica, one screen): decrypt one's own balance through the Zama relayer, transfer an encrypted amount (**done**, `npm run ui`).
+- Compare v0.3.0 and v1.0.0 on the same scenario: postponed until the audit status of v1.0.0 is known.
 
 **Gate 1:** all tests green in CI, no personal data anywhere, a short pilot report added to `docs/`.
 

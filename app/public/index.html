@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="session-token" content="__TOKEN__">
+  <title>Confidential Share Register Pilot</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header>
+    <span class="name">Confidential Share Register Pilot</span>
+    <nav><a href="#public">public view</a><a href="#issuer">issuer</a><a href="#holders">holders</a><a href="#statements">statements</a></nav>
+  </header>
+
+  <main>
+    <p class="lead">Shares are recorded on Sepolia with encrypted balances. Each holder can read its own entry, the issuer can read the register, the public can read neither. <span class="q">Art. 973d CO asks for transparency towards each holder, not towards the world.</span></p>
+    <p class="sub">Sepolia test network · Zama Protocol · CMTAT-Confidential v0.3.0 · synthetic data only · not audited</p>
+
+    <section id="public">
+      <h2>Public view</h2>
+      <p class="quiet">What anyone can read on-chain: whether an address is registered, and an encrypted handle. Never an amount.</p>
+      <table id="holder-table">
+        <thead><tr><th>Holder</th><th>Address</th><th>Registered</th><th>Encrypted balance</th><th></th></tr></thead>
+        <tbody></tbody>
+      </table>
+      <p id="public-status" class="status" role="status"></p>
+    </section>
+
+    <section id="issuer">
+      <h2>Issuer</h2>
+      <div class="line"><span>Issue</span><input id="issue-amount" class="amount" type="number" min="1" value="100"><span>shares to</span><select id="issue-to"></select><button id="issue">issue</button></div>
+      <div class="line"><button id="read-register">read the register</button><span class="quiet">decrypted for the issuer only, as observer of each registered holder</span></div>
+      <table id="register-table" hidden>
+        <thead><tr><th>Holder</th><th>Address</th><th>Shares</th><th></th></tr></thead>
+        <tbody></tbody>
+      </table>
+      <p id="issuer-status" class="status" role="status"></p>
+    </section>
+
+    <section id="holders">
+      <h2>Holders</h2>
+      <div class="line"><span>Transfer</span><input id="transfer-amount" class="amount" type="number" min="1" value="10"><span>shares from</span><select id="from"></select><span>to</span><select id="to"></select><button id="transfer">transfer</button></div>
+      <p class="quiet">The amount is encrypted before it leaves this computer. If the sender holds too few shares, the token moves zero instead of failing, so that a failure reveals nothing: check the balances afterwards.</p>
+      <p id="holder-status" class="status" role="status"></p>
+    </section>
+
+    <section id="statements">
+      <h2>Signed position statements</h2>
+      <p class="quiet">The fallback if the Zama key management service is unavailable: the issuer signs each holder's position (Ed25519). Only its SHA-256 digest would ever go on-chain.</p>
+      <p id="no-statements" class="quiet">None yet.</p>
+      <table id="statement-table" hidden>
+        <thead><tr><th>Holder</th><th>Shares</th><th>Block</th><th>Issued</th><th>SHA-256</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </section>
+  </main>
+
+  <footer>Art. 973d, 973i and 686 CO and Art. 6 to 8 DSG in full, in German and French: docs/LEGAL_BASIS.md. Zama's technology is free for research and prototyping; commercial use needs Zama's patent licence.</footer>
+  <script src="/app.js" type="module"></script>
+</body>
+</html>

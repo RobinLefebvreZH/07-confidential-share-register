@@ -11,7 +11,11 @@ This list is meant to be read before each milestone. Items are removed only when
 
 ## Technical
 
-- The audited version is v0.3.0. The latest tag is v1.0.0, whose audit status is not confirmed. Which one do we pin?
+- The pilot runs on the audited v0.3.0, allowlist variant. v1.0.0 stays vendored for a later comparison; its audit status is not confirmed.
+- **Zama's commercial patent licence** is needed before any commercial use, including a commercial mainnet deployment. Free for research and prototyping.
+- The relayer SDK (`@zama-fhe/relayer-sdk` 0.4.5) marks the interface used here as deprecated in favour of `@zama-fhe/sdk`. It is the line CMTAT-Confidential v0.3.0 was tested with; a move to the new SDK should follow the next CMTAT-Confidential release. It also bundles an alpha build of Zama's TFHE library (1.4.0-alpha.3).
+- A transfer above the sender's balance moves zero instead of reverting, by design of ERC-7984. Holders must check balances after each transfer; the interface says so.
+- Deploying the token costs much more gas on Sepolia since Glamsterdam (EIP-8037); the mainnet budget must be recalculated once it is scheduled there.
 - Snapshots of encrypted balances (needed for general meetings and dividends) are not in the audited scope.
 - The KMS relies on an honest majority of MPC nodes. What is the plan if it becomes unavailable for a long period?
 - Transaction graphs stay public even when amounts are hidden.

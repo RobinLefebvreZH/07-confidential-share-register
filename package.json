@@ -4,9 +4,24 @@
   "description": "Ledger-based securities register with selective visibility under Art. 973d CO, built on CMTAT-Confidential.",
   "license": "Apache-2.0",
   "author": "Robin Gregory Lefebvre (https://github.com/RobinLefebvreZH)",
-  "repository": { "type": "git", "url": "https://github.com/RobinLefebvreZH/07-confidential-share-register.git" },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/RobinLefebvreZH/07-confidential-share-register.git"
+  },
   "type": "module",
   "private": true,
-  "engines": { "node": ">=22" },
-  "scripts": { "test": "node --test registrar/test/*.test.js" }
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test registrar/test/*.test.js test/js/*.test.js",
+    "ui": "node --env-file=.env app/start.js",
+    "setup:contracts": "git submodule update --init --depth 1 && cd contracts/vendor/cmtat-confidential-v0.3.0 && git submodule update --init --depth 1 && npm ci --omit=dev --ignore-scripts --no-audit --no-fund"
+  },
+  "dependencies": {
+    "@zama-fhe/relayer-sdk": "0.4.5"
+  },
+  "overrides": {
+    "ws": "8.23.1"
+  }
 }
